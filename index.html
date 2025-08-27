@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tạo Form Prompt LaTeX</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .glass-effect { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .output-box {
+            background: #1e293b;
+            color: #e2e8f0;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <div class="container mx-auto px-4 py-8">
+        <div class="max-w-4xl mx-auto">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <h1 class="text-4xl font-bold text-white mb-2">🎯 Tạo Form Prompt LaTeX</h1>
+                <p class="text-white/80 text-lg">Sinh prompt tự động cho đề thi Toán THPT với LaTeX</p>
+            </div>
+
+            <!-- Main Form -->
+            <div class="glass-effect rounded-2xl p-8 shadow-2xl mb-8">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Left Column -->
+                    <div class="space-y-6">
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">📚 Chủ đề chính</label>
+                            <input type="text" id="chuDe" placeholder="VD: Hàm số mũ – logarit" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">🎓 Khối lớp</label>
+                            <select id="khoiLop" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                                <option value="12 CTST">12 CTST</option>
+                                <option value="12 GDPT">12 GDPT</option>
+                                <option value="11 CTST">11 CTST</option>
+                                <option value="11 GDPT">11 GDPT</option>
+                                <option value="10 CTST">10 CTST</option>
+                                <option value="10 GDPT">10 GDPT</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">🎯 Mục tiêu</label>
+                            <input type="text" id="mucTieu" placeholder="VD: ôn HK2, bám chuẩn, cân bằng độ khó" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">🔢 Mã đề</label>
+                            <input type="text" id="maDe" placeholder="VD: 001" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+
+                    <!-- Right Column -->
+                    <div class="space-y-6">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <h3 class="font-semibold text-blue-800 mb-3">📝 Số câu hỏi theo phần</h3>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between">
+                                    <label class="text-sm font-medium text-gray-700">Trắc nghiệm:</label>
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="adjustValue('soCauTN', -1)" class="w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">-</button>
+                                        <input type="number" id="soCauTN" value="12" min="1" max="50" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                        <button onclick="adjustValue('soCauTN', 1)" class="w-8 h-8 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <label class="text-sm font-medium text-gray-700">Đúng/Sai:</label>
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="adjustValue('soBaiDS', -1)" class="w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">-</button>
+                                        <input type="number" id="soBaiDS" value="2" min="1" max="10" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                        <button onclick="adjustValue('soBaiDS', 1)" class="w-8 h-8 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <label class="text-sm font-medium text-gray-700">Điền kết quả:</label>
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="adjustValue('soCauKQ', -1)" class="w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">-</button>
+                                        <input type="number" id="soCauKQ" value="4" min="1" max="20" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                        <button onclick="adjustValue('soCauKQ', 1)" class="w-8 h-8 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors">+</button>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between">
+                                    <label class="text-sm font-medium text-gray-700">Tự luận:</label>
+                                    <div class="flex items-center space-x-2">
+                                        <button onclick="adjustValue('soCauTL', -1)" class="w-8 h-8 bg-red-500 text-white rounded-full hover:bg-red-600 transition-colors">-</button>
+                                        <input type="number" id="soCauTL" value="4" min="1" max="10" class="w-16 text-center border border-gray-300 rounded px-2 py-1">
+                                        <button onclick="adjustValue('soCauTL', 1)" class="w-8 h-8 bg-green-500 text-white rounded-full hover:bg-green-600 transition-colors">+</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">📊 Phân bố độ khó (TN)</label>
+                            <input type="text" id="phanBoTN" value="50% Nhận biết, 30% Thông hiểu, 20% Vận dụng" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+
+                        <div>
+                            <label class="block text-gray-700 font-semibold mb-2">🎯 Chủ đề con (tùy chọn)</label>
+                            <input type="text" id="chuDeCon" placeholder="VD: đạo hàm, đồ thị, GTLN-GTNN" 
+                                   class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Generate Button -->
+                <div class="text-center mt-8">
+                    <button onclick="generatePrompt()" 
+                            class="bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-xl font-semibold text-lg hover:from-blue-700 hover:to-purple-700 transform hover:scale-105 transition-all duration-200 shadow-lg">
+                        ✨ Tạo Prompt
+                    </button>
+                </div>
+            </div>
+
+            <!-- Output -->
+            <div id="outputSection" class="glass-effect rounded-2xl p-6 shadow-2xl" style="display: none;">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-2xl font-bold text-gray-800">📄 Prompt đã tạo</h2>
+                    <button onclick="copyToClipboard()" 
+                            class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors">
+                        📋 Sao chép
+                    </button>
+                </div>
+                <div id="promptOutput" class="output-box p-4 rounded-lg overflow-auto max-h-96 whitespace-pre-wrap"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function adjustValue(inputId, change) {
+            const input = document.getElementById(inputId);
+            const currentValue = parseInt(input.value) || 0;
+            const newValue = Math.max(1, currentValue + change);
+            const maxValue = parseInt(input.getAttribute('max')) || 100;
+            input.value = Math.min(newValue, maxValue);
+        }
+
+        function generatePrompt() {
+            const chuDe = document.getElementById('chuDe').value || 'Hàm số mũ – logarit';
+            const khoiLop = document.getElementById('khoiLop').value;
+            const mucTieu = document.getElementById('mucTieu').value || 'ôn HK2, bám chuẩn, cân bằng độ khó';
+            const maDe = document.getElementById('maDe').value || '001';
+            const soCauTN = document.getElementById('soCauTN').value;
+            const soBaiDS = document.getElementById('soBaiDS').value;
+            const soCauKQ = document.getElementById('soCauKQ').value;
+            const soCauTL = document.getElementById('soCauTL').value;
+            const phanBoTN = document.getElementById('phanBoTN').value;
+            const chuDeCon = document.getElementById('chuDeCon').value;
+
+            const prompt = `Bạn là chuyên gia Toán THPT và LaTeX (20 năm kinh nghiệm). Hãy tạo MỘT file .tex duy nhất (module để \\input vào master), theo cấu trúc GIỐNG file mẫu sau: 4 phần gồm Trắc nghiệm lựa chọn, Đúng/Sai, Điền kết quả, Tự luận; có lời giải tách riêng bằng \\Opensolutionfile/\\Closesolutionfile và bảng đáp án bằng \\indapan. TUYỆT ĐỐI không sinh preamble/docclass.
+
+YÊU CẦU CHUNG
+- Chủ đề chính: ${chuDe}
+- Khối lớp: ${khoiLop}
+- Mục tiêu: ${mucTieu}
+- Kí hiệu/Chuẩn: dùng \\e, \\dd, \\mathbb{P}, \\vv; dấu phẩy thập phân ","; KHÔNG dùng eqnarray, dùng align/align*; khoảng trắng đúng "trên $(S)$".
+- Mỗi bài dùng \\begin{ex} … \\loigiai{…}; gắn tag meta sau \\begin{ex}%[{{MA_CHU_DE}}-{{CAP_DO}}] (VD: [2D6N2-3])
+- Có thể dùng tikz khi cần hình/đồ thị (nhưng vẽ gọn, không phụ thuộc preamble khác).
+
+CẤU TRÚC ĐỀ (4 PHẦN)
+1) Trắc nghiệm lựa chọn — block \\caulc … \\Closesolutionfile
+   - \\Opensolutionfile{ans}[ans/CTST_${maDe}-LC]
+   - Số câu: ${soCauTN}
+   - Phân bố độ khó: ${phanBoTN}${chuDeCon ? `\n   - Phân bố chủ đề con: ${chuDeCon}` : ''}
+   - Mỗi câu: \\begin{ex}%[{{tag}}] … \\choice … \\loigiai{…}
+   - Kết thúc phần có: \\indapan{${soCauTN}}{ans/CTST_${maDe}-LC}
+
+2) Đúng/Sai (nhiều mệnh đề) — block \\cauds … \\Closesolutionfile
+   - \\Opensolutionfile{ans}[ans/CTST_${maDe}-DS]
+   - Số bài: ${soBaiDS}, mỗi bài có \\itemchoice 4 mệnh đề; dùng \\True cho mệnh đề đúng.
+   - Mỗi bài: \\begin{ex}%[{{tag}}] … \\begin{itemchoice} … \\end{itemchoice} \\loigiai{…}
+   - \\indapan{${soBaiDS}}{ans/CTST_${maDe}-DS}
+
+3) Điền kết quả — block \\caukq … \\Closesolutionfile
+   - \\Opensolutionfile{ans}[ans/CTST_${maDe}-KQ]
+   - Số câu: ${soCauKQ}; KHÔNG dùng \\choice; đáp án ngắn-gọn (số/biểu thức).
+   - Mỗi câu: \\begin{ex}%[{{tag}}] … \\loigiai{…}
+   - \\indapan{${soCauKQ}}{ans/CTST_${maDe}-KQ}
+
+4) Tự luận — block \\tl … \\Closesolutionfile
+   - \\Opensolutionfile{ans}[ans/CTST_${maDe}-TL]
+   - Số câu: ${soCauTL}; ghi rõ thang điểm gợi ý (trong \\loigiai).
+   - Mỗi câu: \\begin{ex}%[{{tag}}] … \\loigiai{…}
+   - \\indapan{${soCauTL}}{ans/CTST_${maDe}-TL}
+
+RÀNG BUỘC NỘI DUNG
+- Nội dung bám sát ${chuDe}; số liệu đẹp/ra gọn; tránh biện luận rườm rà.
+- Mọi ký hiệu thống nhất (\\e^x, \\dd x, \\mathbb{P}); vector dùng \\vv.
+- Nếu có hai đường/d₁,d₂ hãy ghi đúng chỉ số, tránh lặp sai (ví dụ không viết "d₁, d₁").
+- Lời giải đủ ý: phương pháp, bước chính, kết luận; với Điền kết quả: nêu cách ra đáp án ngắn gọn.
+- Không sinh chú thích thừa, không sinh văn bản ngoài khối LaTeX.
+
+ĐẦU RA
+- Chỉ in ra NỘI DUNG .tex (không preamble) theo đúng thứ tự 4 phần dưới đây:
+  1) \\caulc … \\Opensolutionfile … (các \\begin{ex} … \\choice … \\loigiai{…}) … \\indapan … \\Closesolutionfile
+  2) \\cauds … tương tự …
+  3) \\caukq … tương tự …
+  4) \\tl    … tương tự …
+- Đường dẫn file đáp án dạng ans/CTST_${maDe}-<PHAN> phải đúng và đồng nhất.
+
+THÔNG SỐ ĐIỀN SẴN
+- MA_DE = ${maDe}
+- KHOI_LOP = ${khoiLop}
+- CHU_DE = ${chuDe}
+- SO_CAU_TN = ${soCauTN}, PHAN_BO_TN = ${phanBoTN}
+- SO_BAI_DS = ${soBaiDS}
+- SO_CAU_KQ = ${soCauKQ}
+- SO_CAU_TL = ${soCauTL}${chuDeCon ? `\n- CHU_DE_CON_TN = ${chuDeCon}` : ''}
+- (Tùy chọn) thêm tikz cho hình quan trọng (đồ thị, hình không gian) nhưng tối giản.`;
+
+            document.getElementById('promptOutput').textContent = prompt;
+            document.getElementById('outputSection').style.display = 'block';
+            document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard() {
+            const output = document.getElementById('promptOutput').textContent;
+            navigator.clipboard.writeText(output).then(() => {
+                const button = event.target;
+                const originalText = button.textContent;
+                button.textContent = '✅ Đã sao chép!';
+                button.classList.remove('bg-green-600', 'hover:bg-green-700');
+                button.classList.add('bg-green-800');
+                
+                setTimeout(() => {
+                    button.textContent = originalText;
+                    button.classList.remove('bg-green-800');
+                    button.classList.add('bg-green-600', 'hover:bg-green-700');
+                }, 2000);
+            });
+        }
+
+        // Auto-generate sample data on load
+        window.onload = function() {
+            document.getElementById('chuDe').value = 'Hàm số mũ – logarit';
+            document.getElementById('mucTieu').value = 'ôn HK2, bám chuẩn, cân bằng độ khó';
+            document.getElementById('maDe').value = '001';
+            document.getElementById('chuDeCon').value = 'đạo hàm, đồ thị, GTLN-GTNN';
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'975c7552533cf8ca',t:'MTc1NjMwNzAzNS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
